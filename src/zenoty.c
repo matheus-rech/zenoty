@@ -45,12 +45,14 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 int main (int argc, char *argv[])
 {
     GtkWidget *msg_dlg, *msg_msg, *msg_btn, *msg_btn2;
+    GtkBuilder *builder;
     const char *ok = _("OK");
     const char *cancel = _("Cancel");
     char *text = NULL;
     char *ok_label = (char *) ok;
     char *cancel_label = (char *) cancel;
     int nbuttons = 1;
+    int width = 0;
 
     setlocale (LC_ALL, "");
     bindtextdomain (GETTEXT_PACKAGE, PACKAGE_LOCALE_DIR);
@@ -68,17 +70,19 @@ int main (int argc, char *argv[])
         if (!strncmp ("--text=", argv[arg], 7)) text = argv[arg] + 7;
         if (!strncmp ("--ok-label=", argv[arg], 11)) ok_label = argv[arg] + 11;
         if (!strncmp ("--cancel-label=", argv[arg], 15)) cancel_label = argv[arg] + 15;
+        if (!strncmp ("--width=", argv[arg], 8) && sscanf (argv[arg] + 8, "%d", &width) != 1) width = 0;
         arg++;
     }
 
     // create the dialog
-    GtkBuilder *builder = gtk_builder_new_from_file (PACKAGE_DATA_DIR "/ui/zenoty.ui");
+    builder = gtk_builder_new_from_file (PACKAGE_DATA_DIR "/ui/zenoty.ui");
 
     msg_dlg = (GtkWidget *) gtk_builder_get_object (builder, "modal");
     gtk_widget_show (msg_dlg);
 
     msg_msg = (GtkWidget *) gtk_builder_get_object (builder, "modal_msg");
     gtk_label_set_text (GTK_LABEL (msg_msg), text);
+    if (width) gtk_label_set_max_width_chars (GTK_LABEL (msg_msg), width / 10);
     gtk_widget_show (msg_msg);
 
     msg_btn = (GtkWidget *) gtk_builder_get_object (builder, "modal_ok");
