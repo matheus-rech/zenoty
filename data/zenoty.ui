@@ -87,8 +87,8 @@
       </object>
     </child>
     <action-widgets>
-      <action-widget response="-6">modal_cancel</action-widget>
-      <action-widget response="-5">modal_ok</action-widget>
+      <action-widget response="1">modal_cancel</action-widget>
+      <action-widget response="0">modal_ok</action-widget>
     </action-widgets>
   </object>
 </interface>
