@@ -49,6 +49,7 @@ int main (int argc, char *argv[])
     const char *ok = _("OK");
     const char *cancel = _("Cancel");
     char *text = NULL;
+    char *title = NULL;
     char *ok_label = (char *) ok;
     char *cancel_label = (char *) cancel;
     int nbuttons = 1;
@@ -67,6 +68,7 @@ int main (int argc, char *argv[])
     while (arg < argc)
     {
         if (!strcmp ("--question", argv[arg])) nbuttons = 2;
+        if (!strncmp ("--title=", argv[arg], 8)) title = argv[arg] + 8;
         if (!strncmp ("--text=", argv[arg], 7)) text = argv[arg] + 7;
         if (!strncmp ("--ok-label=", argv[arg], 11)) ok_label = argv[arg] + 11;
         if (!strncmp ("--cancel-label=", argv[arg], 15)) cancel_label = argv[arg] + 15;
@@ -79,6 +81,7 @@ int main (int argc, char *argv[])
 
     msg_dlg = (GtkWidget *) gtk_builder_get_object (builder, "modal");
     gtk_widget_show (msg_dlg);
+    if (title) gtk_window_set_title (GTK_WINDOW (msg_dlg), title);
 
     msg_msg = (GtkWidget *) gtk_builder_get_object (builder, "modal_msg");
     gtk_label_set_text (GTK_LABEL (msg_msg), text);
