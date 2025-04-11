@@ -52,6 +52,7 @@ int main (int argc, char *argv[])
     char *title = NULL;
     char *ok_label = (char *) ok;
     char *cancel_label = (char *) cancel;
+    char *icon_name;
     int nbuttons = 1;
     int width = 0;
 
@@ -67,12 +68,25 @@ int main (int argc, char *argv[])
     int arg = 1;
     while (arg < argc)
     {
-        if (!strcmp ("--question", argv[arg])) nbuttons = 2;
+        if (!strcmp ("--question", argv[arg]))
+        {
+            g_set_prgname ("zenoty-dialog-question");
+            nbuttons = 2;
+        }
+        if (!strcmp ("--error", argv[arg])) g_set_prgname ("zenoty-dialog-error");
+        if (!strcmp ("--info", argv[arg])) g_set_prgname ("zenoty-dialog-information");
+        if (!strcmp ("--warning", argv[arg])) g_set_prgname ("zenoty-dialog-warning");
         if (!strncmp ("--title=", argv[arg], 8)) title = argv[arg] + 8;
         if (!strncmp ("--text=", argv[arg], 7)) text = argv[arg] + 7;
         if (!strncmp ("--ok-label=", argv[arg], 11)) ok_label = argv[arg] + 11;
         if (!strncmp ("--cancel-label=", argv[arg], 15)) cancel_label = argv[arg] + 15;
         if (!strncmp ("--width=", argv[arg], 8) && sscanf (argv[arg] + 8, "%d", &width) != 1) width = 0;
+        if (!strncmp ("--icon-name=", argv[arg], 12))
+        {
+            icon_name = g_strdup_printf ("zenoty-%s", argv[arg] + 12);
+            g_set_prgname (icon_name);
+            g_free (icon_name);
+        }
         arg++;
     }
 

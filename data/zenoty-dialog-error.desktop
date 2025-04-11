@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Dialog Error Icon
+Icon=dialog-error
+Exec=zenoty
+NoDisplay=true

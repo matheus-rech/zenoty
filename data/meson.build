@@ -1,1 +1,5 @@
 install_data('zenoty.ui', install_dir: ui_dir)
+install_data('zenoty-dialog-question.desktop', install_dir: desktop_dir)
+install_data('zenoty-dialog-information.desktop', install_dir: desktop_dir)
+install_data('zenoty-dialog-warning.desktop', install_dir: desktop_dir)
+install_data('zenoty-dialog-error.desktop', install_dir: desktop_dir)

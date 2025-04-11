@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Dialog Warning Icon
+Icon=dialog-warning
+Exec=zenoty
+NoDisplay=true

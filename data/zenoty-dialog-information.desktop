@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Dialog Info Icon
+Icon=dialog-information
+Exec=zenoty
+NoDisplay=true

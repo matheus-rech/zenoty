@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Dialog Question Icon
+Icon=dialog-question
+Exec=zenoty
+NoDisplay=true
