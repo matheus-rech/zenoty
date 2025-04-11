@@ -30,13 +30,12 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
 
-/*
-    zenity --info --text="$@"
-
-    zenity --question --title=Chromium --text="$1" --ok-label="$2" --cancel-label=Cancel --icon-name=dialog-warning
-
-	zenity --warning --width=400 --text="$(gettext "SSH is enabled and the default password for the 'pi' user has not been changed.\n\nThis is a security risk - please login as the 'pi' user and run Raspberry Pi Configuration to set a new password.")"
-*/
+static char *to_utf (char *txt)
+{
+    int len = strlen (txt);
+    if (g_utf8_validate (txt, len, NULL)) return txt;
+    else return g_convert (txt, len, "UTF-8", "ISO-8859-1", NULL, NULL, NULL);
+}
 
 /*----------------------------------------------------------------------------*/
 /* Main function                                                              */
@@ -95,21 +94,21 @@ int main (int argc, char *argv[])
 
     msg_dlg = (GtkWidget *) gtk_builder_get_object (builder, "modal");
     gtk_widget_show (msg_dlg);
-    if (title) gtk_window_set_title (GTK_WINDOW (msg_dlg), title);
+    if (title) gtk_window_set_title (GTK_WINDOW (msg_dlg), to_utf (title));
 
     msg_msg = (GtkWidget *) gtk_builder_get_object (builder, "modal_msg");
-    gtk_label_set_text (GTK_LABEL (msg_msg), text);
+    gtk_label_set_text (GTK_LABEL (msg_msg), g_strcompress (to_utf (text)));
     if (width) gtk_label_set_max_width_chars (GTK_LABEL (msg_msg), width / 10);
     gtk_widget_show (msg_msg);
 
     msg_btn = (GtkWidget *) gtk_builder_get_object (builder, "modal_ok");
-    gtk_button_set_label (GTK_BUTTON (msg_btn), ok_label);
+    gtk_button_set_label (GTK_BUTTON (msg_btn), to_utf (ok_label));
     gtk_widget_show (msg_btn);
 
     msg_btn2 = (GtkWidget *) gtk_builder_get_object (builder, "modal_cancel");
     if (nbuttons > 1) 
     {
-        gtk_button_set_label (GTK_BUTTON (msg_btn2), cancel_label);
+        gtk_button_set_label (GTK_BUTTON (msg_btn2), to_utf (cancel_label));
         gtk_widget_show (msg_btn2);
     }
     else gtk_widget_hide (msg_btn2);
