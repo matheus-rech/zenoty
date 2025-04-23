@@ -32,6 +32,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 static char *to_utf (char *txt)
 {
+    if (!txt) return NULL;
     int len = strlen (txt);
     if (g_utf8_validate (txt, len, NULL)) return txt;
     else return g_convert (txt, len, "UTF-8", "ISO-8859-1", NULL, NULL, NULL);
