@@ -38,6 +38,26 @@ static char *to_utf (char *txt)
     else return g_convert (txt, len, "UTF-8", "ISO-8859-1", NULL, NULL, NULL);
 }
 
+static void show_help (void)
+{
+    printf ("Usage:\n");
+    printf ("  zenoty [OPTION…]\n");
+    printf ("\n");
+    printf ("Application Options:\n");
+    printf ("  --error                                           Display error dialog\n");
+    printf ("  --info                                            Display info dialog\n");
+    printf ("  --question                                        Display question dialog\n");
+    printf ("  --warning                                         Display warning dialog\n");
+    printf ("\n");
+    printf ("Detail Options:\n");
+    printf ("--title=<text>                                      Text to display on taskbar\n");
+    printf ("--icon-name=<icon>                                  Name of icon to display on taskbar\n");
+    printf ("--text=<text>                                       Text to display in window\n");
+    printf ("--ok-label=<text>                                   Text to display on OK button - default is 'OK'\n");
+    printf ("--cancel-label=<text>                               Text to display on Cancel button - default is 'Cancel'\n");
+    printf ("--width=<value>                                     Approximate maximum width of window in pixels\n");
+}
+
 /*----------------------------------------------------------------------------*/
 /* Main function                                                              */
 /*----------------------------------------------------------------------------*/
@@ -65,6 +85,11 @@ int main (int argc, char *argv[])
     gtk_init (&argc, &argv);
 
     // parse the arguments
+    if (argc < 2)
+    {
+        show_help ();
+        exit (0);
+    }
     int arg = 1;
     while (arg < argc)
     {
@@ -87,6 +112,11 @@ int main (int argc, char *argv[])
             g_set_prgname (icon_name);
             g_free (icon_name);
         }
+        if (!strncmp ("--help", argv[arg], 6))
+        {
+            show_help ();
+            exit (0);
+        }
         arg++;
     }
 
@@ -98,18 +128,18 @@ int main (int argc, char *argv[])
     if (title) gtk_window_set_title (GTK_WINDOW (msg_dlg), to_utf (title));
 
     msg_msg = (GtkWidget *) gtk_builder_get_object (builder, "modal_msg");
-    gtk_label_set_text (GTK_LABEL (msg_msg), g_strcompress (to_utf (text)));
+    if (text) gtk_label_set_text (GTK_LABEL (msg_msg), g_strcompress (to_utf (text)));
     if (width) gtk_label_set_max_width_chars (GTK_LABEL (msg_msg), width / 10);
     gtk_widget_show (msg_msg);
 
     msg_btn = (GtkWidget *) gtk_builder_get_object (builder, "modal_ok");
-    gtk_button_set_label (GTK_BUTTON (msg_btn), to_utf (ok_label));
+    if (ok_label) gtk_button_set_label (GTK_BUTTON (msg_btn), to_utf (ok_label));
     gtk_widget_show (msg_btn);
 
     msg_btn2 = (GtkWidget *) gtk_builder_get_object (builder, "modal_cancel");
     if (nbuttons > 1) 
     {
-        gtk_button_set_label (GTK_BUTTON (msg_btn2), to_utf (cancel_label));
+        if (cancel_label) gtk_button_set_label (GTK_BUTTON (msg_btn2), to_utf (cancel_label));
         gtk_widget_show (msg_btn2);
     }
     else gtk_widget_hide (msg_btn2);

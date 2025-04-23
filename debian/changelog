@@ -1,3 +1,9 @@
+zenoty (0.2) bookworm; urgency=medium
+
+  * Add some user-friendliness...
+
+ -- Simon Long <simon@raspberrypi.com>  Wed, 23 Apr 2025 14:59:56 +0100
+
 zenoty (0.1) bookworm; urgency=medium
 
   * Initial release.
