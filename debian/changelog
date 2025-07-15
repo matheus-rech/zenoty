@@ -1,3 +1,9 @@
+zenoty (0.3) trixie; urgency=medium
+
+  * Fix dependencies
+
+ -- Simon Long <simon@raspberrypi.com>  Tue, 15 Jul 2025 16:27:13 +0100
+
 zenoty (0.2) bookworm; urgency=medium
 
   * Add some user-friendliness...
